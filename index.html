@@ -31,7 +31,7 @@
       <p>
         <strong>Projekt edukacyjny i demonstracja:</strong> Strona prezentuje fikcyjną usługę. Nie zbieramy prawdziwych klientów ani nie wysyłamy danych na serwer. Planowane narzędzia pomiarowe: GTM, GA4, Meta Pixel, Microsoft Clarity.
       </p>
-      <button type="button" id="open-consent-btn" class="btn-link">Ustawienia zgód</button>
+      <button type="button" id="open-consent-btn" class="btn-link">Ustawienia prywatności</button>
     </div>
   </div>
 
@@ -219,43 +219,10 @@
       <p>Źródła grafik: Własna ilustracja wektorowa <code>assets/roslina.svg</code> przygotowana na potrzeby projektu.</p>
       <p>
         Narzędzia pomiarowe (do wdrożenia w kolejnych etapach): Google Tag Manager, Google Analytics 4, Meta Pixel, Microsoft Clarity.
-        <button type="button" id="footer-consent-btn" class="btn-link">Zarządzaj zgodami</button>
+        <button type="button" id="footer-consent-btn" class="btn-link">Ustawienia prywatności</button>
       </p>
     </div>
   </footer>
-
-  <!-- Okno wyboru i zmiany zgód (przygotowanie pod CMP) -->
-  <div id="consent-modal" class="consent-overlay" role="dialog" aria-modal="true" aria-labelledby="consent-title" hidden>
-    <div class="consent-box">
-      <h2 id="consent-title">Ustawienia prywatności i zgód</h2>
-      <p>
-        Wybierz zakres zgód. W wariancie podstawowym bez Twojej zgody narzędzia analityczne i marketingowe nie zostaną uruchomione.
-      </p>
-
-      <div class="consent-options">
-        <label class="consent-option">
-          <input type="checkbox" checked disabled>
-          <span><strong>Niezbędne</strong> – poprawne działanie strony i zapamiętanie decyzji.</span>
-        </label>
-
-        <label class="consent-option">
-          <input type="checkbox" id="consent-analytics">
-          <span><strong>Analityka (GA4, Microsoft Clarity)</strong> – pomiar zdarzeń i obserwacja UX.</span>
-        </label>
-
-        <label class="consent-option">
-          <input type="checkbox" id="consent-marketing">
-          <span><strong>Marketing (Meta Pixel)</strong> – pomiar konwersji i remarketing.</span>
-        </label>
-      </div>
-
-      <div class="consent-buttons">
-        <button type="button" id="consent-reject-all" class="btn btn-secondary">Odrzuć opcjonalne</button>
-        <button type="button" id="consent-save-selected" class="btn btn-secondary">Zapisz wybrane</button>
-        <button type="button" id="consent-accept-all" class="btn btn-primary">Akceptuj wszystkie</button>
-      </div>
-    </div>
-  </div>
 
   <script src="script.js"></script>
 </body>

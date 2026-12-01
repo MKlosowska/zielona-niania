@@ -127,110 +127,58 @@ document.addEventListener('DOMContentLoaded', () => {
     successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 
-  // --- 3. ZARZĄDZANIE ZGODAMI (przygotowanie pod Spotkanie 3) ---
-  const consentModal = document.getElementById('consent-modal');
+  // --- 3. ZARZĄDZANIE ZGODAMI – COOKIEBOT CMP ---
+
   const openConsentBtn = document.getElementById('open-consent-btn');
   const footerConsentBtn = document.getElementById('footer-consent-btn');
-  const analyticsCheckbox = document.getElementById('consent-analytics');
-  const marketingCheckbox = document.getElementById('consent-marketing');
-  const btnRejectAll = document.getElementById('consent-reject-all');
-  const btnSaveSelected = document.getElementById('consent-save-selected');
-  const btnAcceptAll = document.getElementById('consent-accept-all');
-  const CONSENT_STORAGE_KEY = 'zielona_niania_consent_v1';
 
-  let previousFocus = null;
+  function openPrivacySettings() {
+    if (window.Cookiebot && typeof window.Cookiebot.renew === 'function') {
+      window.Cookiebot.renew();
+    } else {
+      console.warn('Cookiebot nie został jeszcze załadowany.');
+    }
+  }
 
-  function getSavedConsent() {
-    try {
-      const saved = localStorage.getItem(CONSENT_STORAGE_KEY);
+  openConsentBtn?.addEventListener('click', openPrivacySettings);
+  footerConsentBtn?.addEventListener('click', openPrivacySettings);
 
-      if (saved) {
-        const parsed = JSON.parse(saved);
 
-        return {
-          analytics: parsed.analytics === true,
-          marketing: parsed.marketing === true
-        };
-      }
-    } catch (error) {
-      console.warn('Nie udało się odczytać zgód.', error);
+  // --- 4. OBSŁUGA COFNIĘCIA ZGODY ---
+
+  let previousConsent = null;
+
+  function handleConsentChange() {
+    if (!window.Cookiebot || !window.Cookiebot.consent) {
+      return;
     }
 
-    return {
-      analytics: false,
-      marketing: false
+    const currentConsent = {
+      preferences: window.Cookiebot.consent.preferences,
+      statistics: window.Cookiebot.consent.statistics,
+      marketing: window.Cookiebot.consent.marketing
     };
-  }
 
-  updateConsentDataLayer(getSavedConsent());
-
-  function updateConsentDataLayer(state) {
-    window.dataLayer.push({
-      event: 'consent_update',
-      analytics_consent: state.analytics ? 'granted' : 'denied',
-      marketing_consent: state.marketing ? 'granted' : 'denied'
-    });
-  }
-
-  function saveConsent(state) {
-    localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(state));
-
-    updateConsentDataLayer(state);
-
-    consentModal.hidden = true;
-    previousFocus?.focus();
-  }
-
-  function openConsentModal() {
-    previousFocus = document.activeElement;
-
-    const saved = getSavedConsent();
-
-    analyticsCheckbox.checked = saved.analytics;
-    marketingCheckbox.checked = saved.marketing;
-
-    consentModal.hidden = false;
-    btnRejectAll.focus();
-  }
-
-  openConsentBtn.addEventListener('click', openConsentModal);
-  footerConsentBtn.addEventListener('click', openConsentModal);
-
-  consentModal.addEventListener('keydown', (event) => {
-    if (event.key !== 'Tab') return;
-
-    const focusableElements = consentModal.querySelectorAll(
-      'button:not([disabled]), input:not([disabled]), a[href]'
+    const consentWithdrawn = previousConsent !== null && (
+      (previousConsent.preferences && !currentConsent.preferences) ||
+      (previousConsent.statistics && !currentConsent.statistics) ||
+      (previousConsent.marketing && !currentConsent.marketing)
     );
 
-    const firstElement = focusableElements[0];
-    const lastElement = focusableElements[focusableElements.length - 1];
+    previousConsent = currentConsent;
 
-    if (event.shiftKey && document.activeElement === firstElement) {
-      event.preventDefault();
-      lastElement.focus();
-    } else if (!event.shiftKey && document.activeElement === lastElement) {
-      event.preventDefault();
-      firstElement.focus();
+    if (consentWithdrawn) {
+      window.location.reload();
     }
-  });
+  }
 
-  btnRejectAll.addEventListener('click', () => {
-    analyticsCheckbox.checked = false;
-    marketingCheckbox.checked = false;
-    saveConsent({ analytics: false, marketing: false });
-  });
+  window.addEventListener(
+    'CookiebotOnConsentReady',
+    handleConsentChange
+  );
 
-  btnSaveSelected.addEventListener('click', () => {
-    saveConsent({
-      analytics: analyticsCheckbox.checked,
-      marketing: marketingCheckbox.checked
-    });
-  });
+  if (window.Cookiebot && window.Cookiebot.hasResponse) {
+    handleConsentChange();
+  }
 
-  btnAcceptAll.addEventListener('click', () => {
-    analyticsCheckbox.checked = true;
-    marketingCheckbox.checked = true;
-    saveConsent({ analytics: true, marketing: true });
-  });
 });
