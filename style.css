@@ -398,6 +398,8 @@ select.input-error {
   padding: 1.75rem;
   border-radius: var(--radius);
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
 }
 
 .consent-box h2 {
@@ -481,4 +483,15 @@ select.input-error {
   .consent-buttons .btn {
     width: 100%;
   }
+}
+
+/* Dostępność – ograniczenie animacji */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 80px;
 }

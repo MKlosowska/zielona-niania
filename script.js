@@ -1,5 +1,3 @@
-
-// Inicjalizacja lokalnej warstwy danych dataLayer (wejście dla GTM na Spotkaniu 3)
 window.dataLayer = window.dataLayer || [];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -140,24 +138,82 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnAcceptAll = document.getElementById('consent-accept-all');
   const CONSENT_STORAGE_KEY = 'zielona_niania_consent_v1';
 
+  let previousFocus = null;
+
+  function getSavedConsent() {
+    try {
+      const saved = localStorage.getItem(CONSENT_STORAGE_KEY);
+
+      if (saved) {
+        const parsed = JSON.parse(saved);
+
+        return {
+          analytics: parsed.analytics === true,
+          marketing: parsed.marketing === true
+        };
+      }
+    } catch (error) {
+      console.warn('Nie udało się odczytać zgód.', error);
+    }
+
+    return {
+      analytics: false,
+      marketing: false
+    };
+  }
+
+  updateConsentDataLayer(getSavedConsent());
+
+  function updateConsentDataLayer(state) {
+    window.dataLayer.push({
+      event: 'consent_update',
+      analytics_consent: state.analytics ? 'granted' : 'denied',
+      marketing_consent: state.marketing ? 'granted' : 'denied'
+    });
+  }
+
   function saveConsent(state) {
     localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(state));
+
+    updateConsentDataLayer(state);
+
     consentModal.hidden = true;
+    previousFocus?.focus();
   }
 
   function openConsentModal() {
-    const saved = localStorage.getItem(CONSENT_STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      analyticsCheckbox.checked = Boolean(parsed.analytics);
-      marketingCheckbox.checked = Boolean(parsed.marketing);
-    }
+    previousFocus = document.activeElement;
+
+    const saved = getSavedConsent();
+
+    analyticsCheckbox.checked = saved.analytics;
+    marketingCheckbox.checked = saved.marketing;
+
     consentModal.hidden = false;
     btnRejectAll.focus();
   }
 
   openConsentBtn.addEventListener('click', openConsentModal);
   footerConsentBtn.addEventListener('click', openConsentModal);
+
+  consentModal.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+
+    const focusableElements = consentModal.querySelectorAll(
+      'button:not([disabled]), input:not([disabled]), a[href]'
+    );
+
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    if (event.shiftKey && document.activeElement === firstElement) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+      event.preventDefault();
+      firstElement.focus();
+    }
+  });
 
   btnRejectAll.addEventListener('click', () => {
     analyticsCheckbox.checked = false;
