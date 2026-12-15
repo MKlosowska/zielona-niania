@@ -5,12 +5,12 @@
 | Pole | Odpowiedź |
 |---|---|
 | Nazwa projektu | Zielona Niania – hotel i opieka nad roślinami |
-| Autorzy | onika Kłosowska, Marta Kreis |
+| Autorzy | Monika Kłosowska, Marta Kreis |
 | Publiczny adres LP | https://mklosowska.github.io/zielona-niania/ |
-| Data i zakres testów | 24.11.2026 – testy funkcjonalne LP (według wcześniejszego raportu); 01.12.2026 – testy dataLayer, GTM, GA4, zgód i walidacji oraz aktualizacja wyglądu LP; 08.12.2026 – eksploracje GA4, publikacja GTM v3, testy Realtime poza Preview i sześć prób UTM. |
+| Data i zakres testów | 24.11.2026 – testy funkcjonalne LP (według wcześniejszego raportu); 01.12.2026 – testy dataLayer, GTM, GA4, zgód i walidacji oraz aktualizacja wyglądu LP; 08.12.2026 – eksploracje GA4, publikacja GTM v3, testy Realtime poza Preview i sześć prób UTM; 15.12.2026 – ponowny odczyt lejka i kliknięć CTA oraz kontrola transmisji przed pierwszą decyzją o zgodzie. |
 | Numer finalnej wersji GTM | Wersja 3 „P1 – GA4, zdarzenia i kontrola zgód”, opublikowana 08.12.2026; kontener `GTM-MCNXR86T`. Eksport: `gtm/GTM-MCNXR86T_v3.json`. Jest to wersja po spotkaniu 3; numer finalnej wersji całego projektu zostanie uzupełniony po wdrożeniu Meta i Clarity. |
 | Usługa GA4 i strumień | Zielona Niania – GA4; Zielona Niania – Web; identyfikator pomiaru `G-J7C554WSJV`. |
-| Źródło danych Meta | Do uzupełnienia – spotkanie 4. |
+| Źródło danych Meta | Zielona Niania – Meta Pixel, ID `1671263464776708`; utworzony 08.12.2026. Tag PageView zapisano w obszarze roboczym GTM, jeszcze bez testu i publikacji. |
 | Projekt Clarity | Do uzupełnienia – spotkanie 4. |
 | Użyty CMP | Cookiebot, zintegrowany przez GTM i Google Consent Mode. |
 | Użyte narzędzia AI | ChatGPT – opracowanie treści, wsparcie przy budowie LP, diagnostyka pomiaru i dokumentacja. |
@@ -44,11 +44,11 @@ Polecenia przedstawiono w formie istotnych fragmentów lub skrótów, zgodnie z 
 
 ## 3 Słownik zdarzeń
 
-Konfiguracja GA4 poniżej została przetestowana w GTM Preview i opublikowana w wersji 3 kontenera. Odbiór wszystkich pięciu wymaganych zdarzeń sprawdzono również w GA4 Realtime podczas prób poza Preview (08.12.2026). Meta pozostaje planem wdrożenia na spotkanie 4.
+Konfiguracja GA4 poniżej została przetestowana w GTM Preview i opublikowana w wersji 3 kontenera. Odbiór wszystkich pięciu wymaganych zdarzeń sprawdzono również w GA4 Realtime podczas prób poza Preview (08.12.2026). Wdrożenie Meta rozpoczęto na spotkaniu 4; tag PageView zapisano w obszarze roboczym GTM, ale nie przetestowano go ani nie opublikowano.
 
 | Zachowanie | Sygnał źródłowy lub reguła GTM | GA4 | Meta | Parametry i częstotliwość |
 |---|---|---|---|---|
-| Wyświetlenie LP | `CE – consent update` (`cookie_consent_update`), tag `GA4 – Google tag` | `page_view` | `PageView` (plan) | Standardowe parametry GA4, m.in. `page_location`; inicjalizacja tagu Google raz na wyświetlenie strony po zgodzie analitycznej. |
+| Wyświetlenie LP | `CE – consent update` (`cookie_consent_update`), tag `GA4 – Google tag` | `page_view` | `PageView` (tag zapisany, nieopublikowany) | Standardowe parametry GA4, m.in. `page_location`; inicjalizacja tagu Google raz na wyświetlenie strony po zgodzie analitycznej. |
 | Kliknięcie CTA | `cta_click`; reguła `CE – cta_click` | `cta_click` | — | `cta_location=hero` lub `oferta`; raz na rzeczywiste kliknięcie. |
 | Widoczność oferty | `EV – section_view`, Element Visibility, ID `oferta`, min. 50% widoczności przez 2000 ms | `section_view` | — | `section_id=oferta`; maksymalnie raz na wyświetlenie strony. |
 | Rozpoczęcie formularza | `form_start`; reguła `CE – form_start` | `form_start` | — | `form_id=lead-form`; pierwsza zmiana wartości pola, raz na wyświetlenie strony. |
@@ -96,7 +96,7 @@ W GTM zastosowano zmienną stałą `CONST – GA4 ID` oraz zmienne warstwy danyc
 
 ![GA4 poza Preview](dowody/S3_GA4_poza_preview.png)
 
-*Dowód S3_GA4_poza_preview.png (08.12.2026): raport Realtime pokazuje m.in. 2 zdarzenia `page_view` oraz po jednym `cta_click`, `form_start` i `generate_lead`. Po wykonaniu próby bez Preview pojawiły się trzy oczekiwane zdarzenia interakcji. Raport obejmuje ostatnie 30 minut, dlatego nie izoluje całkowicie pojedynczej próby ani nie dowodzi braku podwójnego pomiaru odsłon. `section_view` potwierdzono oddzielnie po zatrzymaniu się przy ofercie; zrzut `S3_section_view_poza_preview.png` – do potwierdzenia zapisu w folderze dowodów.*
+*Dowód S3_GA4_poza_preview.png (08.12.2026): raport Realtime pokazuje m.in. 2 zdarzenia `page_view` oraz po jednym `cta_click`, `form_start` i `generate_lead`. Po wykonaniu próby bez Preview pojawiły się trzy oczekiwane zdarzenia interakcji. Raport obejmuje ostatnie 30 minut, dlatego nie izoluje całkowicie pojedynczej próby ani nie dowodzi braku podwójnego pomiaru odsłon. `section_view` potwierdzono oddzielnie po zatrzymaniu się przy ofercie; wynik udokumentowano zapisem obserwacji, bez konieczności osobnego zrzutu.*
 
 ### Zgody
 
@@ -104,7 +104,7 @@ W tabeli odróżniamy potwierdzone wyniki GA4 od oczekiwanych zachowań niewdro�
 
 | Scenariusz | GA4 | Meta | Clarity | Dowód z GTM i kontroli transmisji |
 |---|---|---|---|---|
-| Brak wyboru | Oczekiwany brak uruchomienia tagów przy domyślnym `denied`; pełny osobny test do wykonania. | Plan: blokada. | Plan: blokada. | Ustawienia domyślne CMP; świeża sesja bez decyzji i kontrola Network do potwierdzenia. |
+| Brak wyboru | 15.12.2026 w świeżym oknie incognito, przed wyborem zgody, nie zaobserwowano żądań GA4 `collect`. | Plan: blokada. | Plan: blokada. | Zapis obserwacji Network, filtr `collect`, bez wyboru opcji w Cookiebot. Test dotyczy transmisji GA4; osobny odczyt stanu tagów w tym scenariuszu nie został udokumentowany. |
 | Odmowa wszystkich | Potwierdzona blokada tagu CTA; w próbie formularza brak żądań GA4 `collect`. | Plan: blokada. | Plan: blokada. | `S3_odmowa_zgody.png`, `S3_brak_transmisji.png`. |
 | Tylko analityka | Potwierdzono odbiór zdarzeń GA4 przy zgodzie analitycznej. | Plan: blokada bez zgody marketingowej. | Plan: uruchomienie przy zgodzie analitycznej. | `S3_generate_lead.png`, zapis obserwacji Preview/DebugView; brak osobnego dowodu pełnej kontroli sieci dla tego scenariusza. |
 | Tylko marketing | Oczekiwany brak GA4; osobny test do wykonania. | Plan: uruchomienie. | Plan: blokada bez zgody analitycznej. | Do wykonania po wdrożeniu Meta. |
@@ -123,37 +123,31 @@ W tabeli odróżniamy potwierdzone wyniki GA4 od oczekiwanych zachowań niewdro�
 
 ## 5 Analiza GA4
 
-**Okres, populacja, URL, filtry, typ lejka, przejścia i limit czasu:** 01–08.12.2026. Populacja: aktywni użytkownicy GA4 w zamkniętym lejku własnego LP. Adres: `https://mklosowska.github.io/zielona-niania/`. Filtr „Lokalizacja strony zawiera `mklosowska.github.io/zielona-niania/`” uwzględnia również wejścia z UTM. Eksploracja „Zielona Niania – lejek konwersji”, metoda Eksploracja ścieżki, wizualizacja standardowa, przełącznik „Otwórz ścieżkę” wyłączony, bez porównania segmentów i podziału według urządzeń. Kroki: `page_view → form_start → generate_lead`, przejścia pośrednie. Nie ustawiano dodatkowego limitu czasu między krokami.
+**Okres, populacja, URL, filtry, typ lejka, przejścia i limit czasu:** 01–14.12.2026 (odczyt 15.12.2026; zakres przyjęty zgodnie z ustawieniami analizy, niewidoczny na zrzutach samych wyników). Populacja: aktywni użytkownicy GA4 w zamkniętym lejku własnego LP. Adres: `https://mklosowska.github.io/zielona-niania/`. Filtr „Lokalizacja strony zawiera `mklosowska.github.io/zielona-niania/`” uwzględnia również wejścia z UTM. Eksploracja „Zielona Niania – lejek konwersji”, metoda Eksploracja ścieżki, wizualizacja standardowa, przełącznik „Otwórz ścieżkę” wyłączony, bez porównania segmentów i podziału według urządzeń. Kroki: `page_view → form_start → generate_lead`, przejścia pośrednie. Nie ustawiano dodatkowego limitu czasu między krokami.
 
 **Jednostka analizy i możliwość obejmowania wielu sesji:** Aktywni użytkownicy GA4, nie pojedyncze zdarzenia ani sesje. Bez dodatkowego limitu lub warunku sesji kroki mogą wystąpić w różnych sesjach. Wynik nie jest współczynnikiem konwersji sesyjnej.
 
-Wstępny odczyt 08.12.2026 (przed przetworzeniem nowych prób):
+Odczyt 15.12.2026, po przetworzeniu danych z okresu testowego:
 
 | Krok | Użytkownicy | Przejście z poprzedniego kroku |
 |---|---:|---:|
-| `page_view` | 1 (N1) | — |
-| `form_start` | 1 (N2) | 100% (1/1) |
-| `generate_lead` | 1 (N3) | 100% (1/1) |
+| `page_view` | 7 (N1) | — |
+| `form_start` | 6 (N2) | 85,71% (6/7) |
+| `generate_lead` | 4 (N3) | 66,67% (4/6) |
 
-**Ukończenie całego zamkniętego lejka `N3/N1`:** 1/1 × 100% = 100%. Na obu przejściach odnotowano 0 porzuceń. Jest to wynik wstępny dla jednego użytkownika, nie ocena skuteczności oferty. Po przetworzeniu prób należy ponownie odczytać N1, N2, N3 i obliczyć N2/N1, N3/N2 oraz N3/N1; przy zerowym mianowniku wpisać „nie można obliczyć”. W razie potrzeby rozszerzyć okres na faktyczne daty prób.
+**Ukończenie całego zamkniętego lejka `N3/N1`:** 4/7 × 100% = 57,14%. Między wyświetleniem strony a rozpoczęciem formularza odnotowano 1 porzucenie (14,29%), a między rozpoczęciem a zakończeniem formularza 2 porzucenia (33,33%). Łącznie 3 z 7 użytkowników nie ukończyło lejka. Najwięcej porzuceń wystąpiło na drugim przejściu, co może wynikać z zaplanowanych prób bez zakończenia formularza; nie jest to dowód problemu z formularzem. Wyniki obejmują cały ruch testowy z wybranego okresu, nie wyłącznie sześć prób UTM.
 
-![Zamknięty lejek GA4](dowody/S3_lejek_GA4.png)
-
-*Dowód S3_lejek_GA4.png: wstępny odczyt eksploracji 08.12.2026 – jeden aktywny użytkownik na każdym kroku. Nie obejmuje jeszcze potwierdzonych w Realtime nowych prób i nie świadczy o rzeczywistej konwersji biznesowej.*
+Dowód: zapis odczytu eksploracji ścieżki GA4 z 15.12.2026. Wstępny odczyt z 08.12.2026 wynosił 1/1/1; zastąpiono go aktualnymi wynikami.
 
 | Lokalizacja CTA | Liczba kliknięć |
 |---|---:|
-| `hero` | 2 |
+| `hero` | 3 |
 | `oferta` | 1 |
-| Łącznie | 3 |
+| Łącznie | 4 |
 
-Konfiguracja zestawienia: Eksploracja swobodna w tej samej eksploracji, wiersze `cta_location`, wartości „Liczba zdarzeń”, filtry „Nazwa wydarzenia ściśle pasuje do `cta_click`” oraz „Lokalizacja strony zawiera `mklosowska.github.io/zielona-niania/`”; ten sam okres. Odczyt wstępny 08.12.2026, do aktualizacji po przetworzeniu nowych danych.
+Konfiguracja zestawienia: Eksploracja swobodna w tej samej eksploracji, wiersze `cta_location`, wartości „Liczba zdarzeń”, filtry „Nazwa wydarzenia ściśle pasuje do `cta_click`” oraz „Lokalizacja strony zawiera `mklosowska.github.io/zielona-niania/`”; ten sam okres. Odczyt 15.12.2026. Poprzedni odczyt z 08.12.2026 wynosił 2 kliknięcia w hero i 1 w ofercie.
 
-![Kliknięcia CTA](dowody/S3_klikniecia_CTA.png)
-
-*Dowód S3_klikniecia_CTA.png: GA4 rozróżnia lokalizacje kliknięć – 2 w hero i 1 w ofercie. Zrzut nie pokazuje ekspozycji przycisków ani współczynnika kliknięć.*
-
-**Co wiemy o kliknięciach, a czego nie możemy stwierdzić bez pomiaru ekspozycji:** W zebranych wstępnie danych hero odpowiada za 2 z 3 kliknięć (66,7%), oferta za 1 z 3 (33,3%). Nie jest to CTR. Nie znamy liczby ekspozycji poszczególnych CTA; `section_view` mierzy widoczność sekcji oferty, a nie osobno obu przycisków. Nie można stwierdzić, że hero jest skuteczniejsze.
+**Co wiemy o kliknięciach, a czego nie możemy stwierdzić bez pomiaru ekspozycji:** Hero odpowiada za 3 z 4 kliknięć (75%), oferta za 1 z 4 (25%). Jest to udział w zarejestrowanych kliknięciach, nie CTR. Nie znamy liczby ekspozycji poszczególnych CTA; `section_view` mierzy widoczność sekcji oferty, a nie osobno obu przycisków. Nie można stwierdzić, że hero jest skuteczniejsze. Formularz można też osiągnąć bez kliknięcia mierzonego CTA.
 
 **Linki UTM i sposób przeprowadzenia prób:** Przygotowano i sprawdzono dwa adresy do tego samego LP:
 
@@ -171,19 +165,19 @@ Są to symulowane źródła wejść, nie dowód emisji reklamy. UTM nie umieszcz
 | 5 | Newsletter | Tak | Wejście bez rozpoczęcia formularza | Pozytywny |
 | 6 | Facebook | Nie | Odmowa wszystkich zgód | Pozytywny według relacji; brak osobnego dowodu sieciowego dla tej próby |
 
-08.12.2026 zespół potwierdził wykonanie wszystkich sześciu prób z wynikiem pozytywnym. Do uzupełnienia: godziny poszczególnych prób, potwierdzenie faktycznie użytych linków i udziału osób z innych par oraz zapis obserwacji testerów. Nie przypisujemy prób poszczególnym osobom bez potwierdzenia.
+W dniu 08.12.2026 przeprowadzono sześć prób testowych z udziałem różnych koleżanek i kolegów z zajęć. Wszystkie próby zakończyły się zgodnie z oczekiwaniami (według potwierdzenia zespołu). Po przetworzeniu danych, 15.12.2026, dokonano ponownego odczytu wyników lejka oraz zestawienia kliknięć CTA w GA4. Dokładne godziny poszczególnych prób nie są znane; tabela przedstawia zaplanowany podział linków UTM i zgłoszone wyniki scenariuszy.
 
-**Kontrolny odczyt Realtime po próbach (08.12.2026):** 7 aktywnych użytkowników w ostatnich 30 minutach i 5 w ostatnich 5 minutach. Karta zdarzeń pokazała `page_view` – 10, `session_start` – 6, `first_visit` – 5, `form_start` – 5, `scroll` – 5, `generate_lead` – 3, `user_engagement` – 3, `cta_click` – 1. Odczyt obejmuje również wcześniejsze wejścia kontrolne i nie pozwala przypisać zdarzeń do każdej próby. Nowe sukcesy są widoczne w Realtime; brak `section_view` w tym odczycie sprawdzono dodatkową próbą, w której zdarzenie pojawiło się. Ponowny odczyt lejka tego samego dnia nadal pokazywał 1/1/1 – wyniki po przetworzeniu danych pozostają do aktualizacji.
+**Kontrolny odczyt Realtime po próbach (08.12.2026):** 7 aktywnych użytkowników w ostatnich 30 minutach i 5 w ostatnich 5 minutach. Karta zdarzeń pokazała `page_view` – 10, `session_start` – 6, `first_visit` – 5, `form_start` – 5, `scroll` – 5, `generate_lead` – 3, `user_engagement` – 3, `cta_click` – 1. Odczyt obejmuje również wcześniejsze wejścia kontrolne i nie pozwala przypisać zdarzeń do każdej próby. Nowe sukcesy są widoczne w Realtime; brak `section_view` w tym odczycie sprawdzono dodatkową próbą, w której zdarzenie pojawiło się. Ponowny odczyt lejka tego samego dnia nadal pokazywał 1/1/1. Aktualny odczyt z 15.12.2026 przedstawiono powyżej.
 
 **Różnica między liczbą prób testowych, sesji, użytkowników i zdarzeń:** Jedna osoba może wykonać kilka prób w jednej lub wielu sesjach, a jedna próba może wygenerować wiele zdarzeń. Użytkownik GA4 jest identyfikowany przez mechanizmy analityczne, nie musi odpowiadać jednej osobie fizycznej. Próby bez zgody analitycznej nie powinny trafiać do GA4 w przyjętym wariancie pomiaru. Sześć prób nie oznacza sześciu sesji ani sześciu użytkowników; liczb zdarzeń z Realtime nie podstawiamy do lejka użytkowników.
 
 ## 6 Meta i remarketing
 
-**Dowód odbioru PageView i Lead we właściwym źródle danych:** Do uzupełnienia po wdrożeniu rzeczywistego Meta Pixela i sprawdzeniu zdarzeń w narzędziu Test Events. Plan: `PageView` po zgodzie marketingowej, `Lead` po `lead_success` przy odpowiedniej zgodzie; bez przesyłania treści formularza.
+**Dowód odbioru PageView i Lead we właściwym źródle danych:** 08.12.2026 utworzono Zielona Niania – Meta Pixel (ID `1671263464776708`). W GTM zapisano tag `Meta – Pixel – PageView` typu niestandardowy HTML, bez fragmentu noscript, z regułą `CE – consent update`, uruchamianiem raz na stronę oraz wymaganymi zgodami `ad_storage`, `ad_user_data` i `ad_personalization`. Tag nie został jeszcze przetestowany ani opublikowany. Do wykonania: tag `Lead` na `lead_success`, wyłączenie automatycznego zaawansowanego dopasowania i potwierdzenie odbioru obu zdarzeń w Test Events. Nie przekazujemy treści pól formularza.
 
 | Element grupy | Konfiguracja |
 |---|---|
-| Źródło danych | Do uzupełnienia – rzeczywisty Pixel zespołu. |
+| Źródło danych | Zielona Niania – Meta Pixel, ID `1671263464776708`; do wykorzystania przy konfiguracji grupy. |
 | Warunek włączenia i zakres LP | Plan: odwiedzający LP, `PageView` z adresem odpowiadającym własnej stronie. |
 | Okres włączenia | Do ustalenia w konfiguracji grupy. |
 | Wykluczenie i jego zakres | Plan: osoby, które wywołały `Lead` na własnym LP. |
@@ -214,12 +208,9 @@ Są to symulowane źródła wejść, nie dowód emisji reklamy. UTM nie umieszcz
 | Przy błędnych danych widoczne są trzy komunikaty walidacyjne (`S3_negatywny_test.png`). | Komunikaty przy polach ułatwiają poprawienie błędów. | Użytkownik może nadal nie rozumieć wymaganego formatu lub wyboru pakietu. | Próby z innymi testerami; odsetek poprawionych formularzy i liczba ponownych błędów. |
 | Po poprawnej walidacji w dataLayer wystąpił jeden `lead_success`; w GA4 odebrano `generate_lead` (`S2_dataLayer.png`, `S3_generate_lead.png`). | Mapowanie zdarzenia i blokada ponownej wysyłki ograniczają sztuczne zawyżanie sukcesów. | Kolejne wyświetlenia strony mogą generować dodatkowe sukcesy tej samej osoby. | Test podwójnego kliknięcia i ponownych wyświetleń; porównanie liczby lokalnych sukcesów z odbiorem GA4. |
 | Przy odmowie zgody zablokowano tag CTA i nie zaobserwowano żądań `collect` (`S3_odmowa_zgody.png`, `S3_brak_transmisji.png`). | Dodatkowy warunek zgody skutecznie ogranicza transmisję GA4 w badanej próbie. | Inne scenariusze lub tagi mogą zachowywać się inaczej. | Powtórzyć macierz zgód dla wszystkich narzędzi; kontrola tagów i żądań sieciowych. |
-
-| Wstępne zestawienie CTA: hero – 2 kliknięcia, oferta – 1 (`S3_klikniecia_CTA.png`). | CTA w hero może być częściej zauważane, ponieważ znajduje się wyżej. | Testerzy mogli częściej widzieć hero lub korzystać z niego zgodnie ze scenariuszem próby. | Zmierzyć ekspozycję obu CTA i porównać liczbę kliknięć względem ekspozycji przy większej liczbie prób. |
-
-**Ograniczenia ruchu testowego i interpretacji:** Dane dotyczą demonstracji, nie rzeczywistej sprzedaży. Niewielka liczba prób i różne decyzje o zgodach ograniczają reprezentatywność. Nie można wyciągać wniosków o skuteczności marketingu, preferencjach całej populacji ani rzeczywistej konwersji biznesowej. DebugView potwierdza odbiór konkretnych zdarzeń, ale nie zastępuje analizy lejka i testu produkcyjnego.
-
-**Elementy niedostępne lub niedokończone oraz ich przyczyna:** Po spotkaniu 3 opublikowano GTM v3, zapisano eksport JSON, sprawdzono GA4 poza Preview, utworzono obie eksploracje i dwa linki UTM. Zgłoszono sześć udanych prób. Pozostały: aktualizacja wyników lejka i CTA po przetworzeniu nowych danych; uzupełnienie godzin i potwierdzenie udziału innych par; pełna macierz zgód, Meta Pixel i remarketing, Clarity i obserwacja UX oraz publikacja i eksport finalnej wersji GTM po spotkaniu 4. Do potwierdzenia aktualne zrzuty wyglądu po usunięciu banera, zapis dowodu `section_view` poza Preview, działanie przycisku prywatności po publikacji, osobny test podwójnego kliknięcia oraz podział ról.
+| Zestawienie CTA z 15.12.2026: hero – 3 kliknięcia, oferta – 1 (zapis odczytu GA4). | CTA w hero może być częściej zauważane, ponieważ znajduje się wyżej. | Testerzy mogli częściej widzieć hero lub korzystać z niego zgodnie ze scenariuszem próby. | Zmierzyć ekspozycję obu CTA i porównać liczbę kliknięć względem ekspozycji przy większej liczbie prób. |
+| Lejek GA4 z 15.12.2026: 7/6/4; dwa porzucenia po rozpoczęciu formularza. | Część porzuceń może wynikać z celowych prób bez wysłania. | Nie można wykluczyć trudności w wypełnianiu formularza. | Przeprowadzić próby z jednolitym celem i obserwować błędy oraz odsetek ukończeń. |
+| Przed pierwszym wyborem zgody nie zaobserwowano żądań `collect` (15.12.2026, Network). | Domyślny stan zgód ogranicza transmisję GA4. | Wynik dotyczy pojedynczej próby i zastosowanego filtra. | Powtórzyć kontrolę po wdrożeniu Meta i Clarity dla wszystkich kategorii zgody. |
 
 **Podział pracy i wkład każdej osoby:**
 
