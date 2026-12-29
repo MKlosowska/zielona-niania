@@ -1,13 +1,12 @@
 {
     "exportFormatVersion": 2,
-    "exportTime": "2026-12-08 07:47:51",
+    "exportTime": "2026-12-29 21:04:23",
     "containerVersion": {
-        "path": "accounts/6409436531/containers/289637351/versions/3",
+        "path": "accounts/6409436531/containers/289637351/versions/4",
         "accountId": "6409436531",
         "containerId": "289637351",
-        "containerVersionId": "3",
-        "name": "P1 – GA4, zdarzenia i kontrola zgód",
-        "description": "Wdrożenie pomiaru GA4 dla strony Zielona Niania. Konfiguracja zdarzeń page_view, cta_click, section_view, form_start i generate_lead wraz z parametrami. Integracja z Cookiebot CMP i blokowanie tagów GA4 bez zgody analitycznej. Weryfikacja poprawności działania w GTM Preview, GA4 DebugView oraz Network.",
+        "containerVersionId": "4",
+        "name": "P1 – Meta Pixel, Clarity i końcowe testy zgód",
         "container": {
             "path": "accounts/6409436531/containers/289637351",
             "accountId": "6409436531",
@@ -443,6 +442,139 @@
                         ]
                     }
                 }
+            },
+            {
+                "accountId": "6409436531",
+                "containerId": "289637351",
+                "tagId": "22",
+                "name": "Meta – Pixel – PageView",
+                "type": "html",
+                "parameter": [
+                    {
+                        "type": "TEMPLATE",
+                        "key": "html",
+                        "value": "<script>\n!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\n\nfbq('set', 'autoConfig', false, '1671263464776708');\nfbq('init', '1671263464776708');\nfbq('track', 'PageView');\n</script>"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "supportDocumentWrite",
+                        "value": "false"
+                    }
+                ],
+                "fingerprint": "1798576348102",
+                "firingTriggerId": [
+                    "6"
+                ],
+                "tagFiringOption": "ONCE_PER_LOAD",
+                "monitoringMetadata": {
+                    "type": "MAP"
+                },
+                "consentSettings": {
+                    "consentStatus": "NEEDED",
+                    "consentType": {
+                        "type": "LIST",
+                        "list": [
+                            {
+                                "type": "TEMPLATE",
+                                "value": "ad_storage"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "value": "ad_user_data"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "value": "ad_personalization"
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "accountId": "6409436531",
+                "containerId": "289637351",
+                "tagId": "23",
+                "name": "Meta – Pixel – Lead",
+                "type": "html",
+                "parameter": [
+                    {
+                        "type": "TEMPLATE",
+                        "key": "html",
+                        "value": "<script>\n  fbq('track', 'Lead');\n</script>"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "supportDocumentWrite",
+                        "value": "false"
+                    }
+                ],
+                "fingerprint": "1798574715089",
+                "firingTriggerId": [
+                    "18"
+                ],
+                "tagFiringOption": "ONCE_PER_EVENT",
+                "monitoringMetadata": {
+                    "type": "MAP"
+                },
+                "consentSettings": {
+                    "consentStatus": "NEEDED",
+                    "consentType": {
+                        "type": "LIST",
+                        "list": [
+                            {
+                                "type": "TEMPLATE",
+                                "value": "ad_storage"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "value": "ad_user_data"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "value": "ad_personalization"
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "accountId": "6409436531",
+                "containerId": "289637351",
+                "tagId": "24",
+                "name": "Clarity – Tracking",
+                "type": "html",
+                "parameter": [
+                    {
+                        "type": "TEMPLATE",
+                        "key": "html",
+                        "value": "<script type=\"text/javascript\">\n    (function(c,l,a,r,i,t,y){\n        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n        t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n    })(window, document, \"clarity\", \"script\", \"100tjvp1c6z\");\n</script>"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "supportDocumentWrite",
+                        "value": "false"
+                    }
+                ],
+                "fingerprint": "1798577405599",
+                "firingTriggerId": [
+                    "6"
+                ],
+                "tagFiringOption": "ONCE_PER_EVENT",
+                "monitoringMetadata": {
+                    "type": "MAP"
+                },
+                "consentSettings": {
+                    "consentStatus": "NEEDED",
+                    "consentType": {
+                        "type": "LIST",
+                        "list": [
+                            {
+                                "type": "TEMPLATE",
+                                "value": "analytics_storage"
+                            }
+                        ]
+                    }
+                }
             }
         ],
         "trigger": [
@@ -694,8 +826,8 @@
                 "name": "Event"
             }
         ],
-        "fingerprint": "1796715404782",
-        "tagManagerUrl": "https://tagmanager.google.com/#/versions/accounts/6409436531/containers/289637351/versions/3?apiLink=version",
+        "fingerprint": "1798578091219",
+        "tagManagerUrl": "https://tagmanager.google.com/#/versions/accounts/6409436531/containers/289637351/versions/4?apiLink=version",
         "customTemplate": [
             {
                 "accountId": "6409436531",
